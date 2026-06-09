@@ -1,0 +1,27 @@
+[project]
+name = "flake-doctor"
+version = "0.1.0"
+description = "CI companion for reproducing and diagnosing flaky tests"
+authors = [
+    {name = "Gemini CLI", email = "gemini-cli@google.com"}
+]
+dependencies = [
+    "pytest>=7.0.0",
+    "pydantic>=2.0.0",
+    "click>=8.1.0",
+    "python-dotenv>=1.0.0",
+    "docker>=6.1.0"
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+flakedoctor = "flakedoctor.cli.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build-meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
